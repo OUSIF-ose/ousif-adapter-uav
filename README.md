@@ -42,3 +42,21 @@ CLA/DCO 双轨；共建任务与工具包见 https://152.136.39.242/ousif/#adapt
 ## 许可
 
 Apache-2.0，见 [LICENSE](LICENSE)。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF UAV adapter: multi-rotor, fixed-wing and automated dock onboarding.
+
+**Site adapter catalog:** generic channels `ousif-http`, `ousif-ws` and `mqtt5` are marked runnable and are the baseline for device agents/edge gateways. `dji-cloud` is marked *pending contribution / pending integration*; no device compatibility is claimed until vendor interfaces, models and firmware versions are verified.
+**Scenarios:** S1 urban patrol uses `patrol.start` / `inspection.start`; S2 delivery uses `delivery.start`. Commands must carry expiry, state version and control lease, and execution receipts are split into acceptance and final result.
+**Protocol baseline (V1.0 draft):** three-part device model, L1–L5 capability levels (V1.0 reaches L4), six-level topics / seven channels, and 18-character device codes (2+4+12).
+**Boundaries:** Full-system certification and 10k-device production acceptance are not claimed. Dock coordination, formation flight and passenger carrying are out of scope for the first phase.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
