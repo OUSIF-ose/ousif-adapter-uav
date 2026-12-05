@@ -29,7 +29,7 @@ OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备�
 
 ## 协议口径（V1.0 草案）
 
-物模型三要素（属性/事件/服务）、能力分级 L1–L5（V1.0 到 L4，L5 保留等级号）、六级 Topic 七通道（遥测/指令/事件/请求/状态/实时遥控）、18 位设备编码（2+4+12，厂商 SN 作别名映射）。
+功能簇由命令、属性、事件三要素组成；能力 Level 1–3、数据保护 L0–L3 与一致性认证 L1–L4 分别声明。南向目标 Topic 为 `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`；18 位编码（2+4+12）是待标准会议共识的内部互联标识，厂商 SN 与法定识别码作为受控别名／引用。
 
 ## 成熟度与边界
 
@@ -52,7 +52,7 @@ Apache-2.0，见 [LICENSE](LICENSE)。
 
 **Site adapter catalog:** generic channels `ousif-http`, `ousif-ws` and `mqtt5` are marked runnable and are the baseline for device agents/edge gateways. `dji-cloud` is marked *pending contribution / pending integration*; no device compatibility is claimed until vendor interfaces, models and firmware versions are verified.
 **Scenarios:** S1 urban patrol uses `patrol.start` / `inspection.start`; S2 delivery uses `delivery.start`. Commands must carry expiry, state version and control lease, and execution receipts are split into acceptance and final result.
-**Protocol baseline (V1.0 draft):** three-part device model, L1–L5 capability levels (V1.0 reaches L4), six-level topics / seven channels, and 18-character device codes (2+4+12).
+**Protocol baseline (revised blueprint):** capability clusters comprise commands, attributes and events; capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. The target southbound topic is `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`. The 18-character code (2+4+12) is a candidate internal interconnection identifier subject to standards-meeting consensus; vendor serial numbers and statutory identifiers remain controlled aliases or references.
 **Boundaries:** Full-system certification and 10k-device production acceptance are not claimed. Dock coordination, formation flight and passenger carrying are out of scope for the first phase.
 
 **Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
